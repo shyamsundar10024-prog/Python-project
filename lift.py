@@ -35,7 +35,7 @@ def select_floor():
     while True:
         dropoff_floor = int(input("Enter destination floor: "))
 
-        if 1 <= dropoff_floor <= 10:
+        if 1 <= dropoff_floor and dropoff_floor <= 10:
             print(f"Destination floor: {dropoff_floor}")
             return dropoff_floor
         else:
