@@ -9,7 +9,6 @@ def move_lift(elevator_pos, target_floor):
 
         sleep(1)
         print("Lift at floor:", elevator_pos)
-
     return elevator_pos
 
 
@@ -17,7 +16,6 @@ def move_lift(elevator_pos, target_floor):
 def call_lift():
     while True:
         pickup_floor = int(input("Enter your floor (1 to 10): "))
-
         if pickup_floor < 1 or pickup_floor > 10:
             print("Kindly enter a valid floor")
         else:
@@ -34,7 +32,6 @@ def open_door():
 def select_floor():
     while True:
         dropoff_floor = int(input("Enter destination floor: "))
-
         if 1 <= dropoff_floor and dropoff_floor <= 10:
             print(f"Destination floor: {dropoff_floor}")
             return dropoff_floor
@@ -43,14 +40,10 @@ def select_floor():
 
 def main():
     elevator_pos = 0
-
     pickup_floor = call_lift()
-
     elevator_pos = move_lift(elevator_pos, pickup_floor)
     open_door()
-
     dropoff_floor = select_floor()
-
     elevator_pos = move_lift(elevator_pos, dropoff_floor)
     open_door()
 
