@@ -1,54 +1,58 @@
 from time import sleep
 
+def move_lift(elevator_pos, target_floor):
+    while elevator_pos != target_floor:
+        if target_floor > elevator_pos:
+            elevator_pos += 1
+        elif target_floor < elevator_pos:
+            elevator_pos -= 1
+
+        sleep(1)
+        print("Lift at floor:", elevator_pos)
+
+    return elevator_pos
+
+
+
 def call_lift():
- while True:
-  user_request = int(input("Enter your floor (1 to 10): "))
+    while True:
+        pickup_floor = int(input("Enter your floor (1 to 10): "))
 
- if user_request < 1 or user_request > 10:
-  print("Kindly enter a valid floor")
- else:
-  print(f"You are on floor {user_request}")
- return user_request
-
-def move_lift(current_lift, user_request):
- while current_lift != user_request:
-  if user_request > current_lift:
-   current_lift += 1
-  elif user_request < current_lift:
-   current_lift -= 1
-   sleep(1)
-   print("Lift at floor:", current_lift)
- return current_lift
+        if pickup_floor < 1 or pickup_floor > 10:
+            print("Kindly enter a valid floor")
+        else:
+            print(f"You are on floor {pickup_floor}")
+            return pickup_floor
 
 def open_door():
- print("Lift arrived")
- sleep(1)
- print("Door opening")
- sleep(1)
- print("Door closing")
+    print("Lift arrived")
+    sleep(1)
+    print("Door opening")
+    sleep(1)
+    print("Door closing")
 
 def select_floor():
- while True:
-  destination = int(input("Enter destination floor: "))
+    while True:
+        dropoff_floor = int(input("Enter destination floor: "))
 
- if 1 <= destination <= 10:
-  print(f"Destination floor: {destination}")
-  return destination
- else:
-  print("Kindly enter a valid floor (1 to 10)")
+        if 1 <= dropoff_floor <= 10:
+            print(f"Destination floor: {dropoff_floor}")
+            return dropoff_floor
+        else:
+            print("Kindly enter a valid floor (1 to 10)")
 
 def main():
- current_lift = 0
+    elevator_pos = 0
 
- user_request = call_lift()
+    pickup_floor = call_lift()
 
- current_lift = move_lift(current_lift, user_request)
- open_door()
+    elevator_pos = move_lift(elevator_pos, pickup_floor)
+    open_door()
 
- destination = select_floor()
+    dropoff_floor = select_floor()
 
- current_lift = move_lift(current_lift, destination)
- open_door()
+    elevator_pos = move_lift(elevator_pos, dropoff_floor)
+    open_door()
 
 if __name__ == "__main__":
- main()
+    main()
